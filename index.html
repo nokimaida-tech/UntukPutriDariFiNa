@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SELAMAT ULANG TAHUN PIEM</title>
+    <style>
+      body {
+        font-family: "Comic Sans MS", cursive, sans-serif;
+        text-align: center;
+        margin: 0;
+        padding: 0 20px;
+        background-image: url("https://i.pinimg.com/736x/99/26/a9/9926a9cc7c7a00d9d24463501e3c864b.jpg");
+        background-size: 150px 150px;
+        background-repeat: repeat;
+        background-position: center;
+        background-attachment: fixed;
+        color: #333;
+      }
+
+      h1 {
+        color: #ff1493;
+        margin-top: 30px;
+        font-size: 2em;
+        text-shadow: 1px 1px 3px white;
+      }
+
+      .message {
+        font-size: 1.1em;
+        margin: 20px auto;
+        line-height: 1.7;
+        max-width: 800px;
+        background-color: rgba(255, 240, 245, 0.95);
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .image-container {
+        margin: 30px auto;
+        max-width: 500px;
+      }
+
+      .slideshow {
+        width: 100%;
+        height: auto;
+        border-radius: 20px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .heart {
+        position: fixed;
+        font-size: 30px;
+        animation: fly 2s linear;
+        pointer-events: none;
+      }
+
+      @keyframes fly {
+        0% {
+          bottom: 0;
+          opacity: 1;
+          transform: translateY(0);
+        }
+        100% {
+          bottom: 100%;
+          opacity: 0;
+          transform: translateY(-300px);
+        }
+      }
+
+      button {
+        background-color: #ff69b4;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        font-size: 16px;
+        border-radius: 10px;
+        cursor: pointer;
+        margin: 15px 5px;
+      }
+
+      button:hover {
+        background-color: #ff1493;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>SELAMAT ULANG TAHUN PUTRI 🌷❤️😍👋😎🎉</h1>
+
+    <div class="message">
+      <p>
+        Maafkan aku yang baru sempat menyampaikan ini, meski hari istimewamu
+        telah lewat hampir sebulan. Namun bagiku, doa dan harapan baik tak
+        pernah punya tanggal kadaluarsa.<br /><br />
+
+        <strong>Selamat ulang tahun, Putri 🌷</strong><br />
+        Semoga di usia yang baru ini, hidupmu semakin penuh warna—dengan
+        kebahagiaan yang tulus, kesehatan yang terjaga, dan langkah yang
+        dipenuhi berkah.<br /><br />
+
+        Meski waktu dan jarak membuat kita jarang bertukar cerita seperti dulu,
+        ingatan tentang persahabatan kita tetap tinggal hangat di hati.<br /><br />
+
+        Terima kasih telah menjadi bagian dari perjalanan hidupku.<br />
+        Semoga semua impianmu satu per satu mendekat dan menjelma nyata.<br /><br />
+
+        Dari jauh, aku tetap mendoakan yang terbaik untukmu.<br /><br />
+
+        <strong>From: Fina Nurfaradila (FaRaD) 😆🙏🏻</strong>
+      </p>
+    </div>
+
+    <div class="image-container">
+      <img id="slide" class="slideshow" src="1.jpg" alt="Slideshow" />
+    </div>
+
+    <!-- Audio Musik -->
+    <audio id="bg-music" autoplay loop>
+      <source src="01_Brithday.mp3" type="audio/mpeg" />
+      Browser tidak mendukung audio.
+    </audio>
+
+    <!-- Tombol -->
+    <button onclick="showHearts()">💖 Kirim Peluk Virtual</button>
+    <button onclick="document.getElementById('bg-music').play()">
+      🎵 Mainkan Musik
+    </button>
+
+    <div id="hearts"></div>
+
+    <script>
+      const images = ["1.png", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg"];
+      let current = 0;
+      setInterval(() => {
+        current = (current + 1) % images.length;
+        document.getElementById("slide").src = images[current];
+      }, 3000);
+
+      function showHearts() {
+        const heartsContainer = document.getElementById("hearts");
+        for (let i = 0; i < 25; i++) {
+          const heart = document.createElement("div");
+          heart.className = "heart";
+          heart.style.left = Math.random() * 100 + "%";
+          heart.style.animationDelay = Math.random() * 1.5 + "s";
+          heart.innerText = "💖";
+          heartsContainer.appendChild(heart);
+          setTimeout(() => heart.remove(), 2000);
+        }
+      }
+    </script>
+  </body>
+</html>
